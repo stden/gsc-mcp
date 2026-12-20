@@ -1,0 +1,30 @@
+repos:
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: eslint
+        language: system
+        files: \.(js|mjs|cjs)$
+        exclude: ^(dist|node_modules)/
+      - id: typecheck
+        name: tsc typecheck
+        entry: npm run typecheck
+        language: system
+        files: \.ts$
+        pass_filenames: false
+      - id: hadolint
+        name: hadolint
+        entry: hadolint
+        language: system
+        files: (^|/)Dockerfile$
+      - id: yamllint
+        name: yamllint
+        entry: yamllint
+        language: system
+        types: [yaml]
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
